@@ -11,8 +11,7 @@ I’m focused on building a career in **Data Engineering**, where I can apply my
 I’m actively seeking full-time opportunities in Data Engineering, Junior Data Engineering, Python Development, and backend engineering.
 
 <p align="center">
-  <a href="https://gowtham-reddy-data-engineering-portfolio--panda117in.replit.app/"><strong>Explore My Portfolio</strong></a> ·
-  <a href="artifacts/gowtham-portfolio/public/Gowtham-Reddy-Syamala-Resume.pdf"><strong>Download Resume</strong></a> ·
+  <a href="https://gowtham-reddy-portfolio.vercel.app/"><strong>Explore My Portfolio</strong></a> ·
   <a href="https://www.linkedin.com/in/gowtham-work/"><strong>Connect on LinkedIn</strong></a>
 </p>
 
@@ -24,7 +23,7 @@ This repository contains the source code for my personal portfolio website, show
 
 The website is built with React and TypeScript and is designed to present my technical background through detailed project case studies and a recruiter-friendly interface.
 
-**Portfolio:** [gowtham-reddy-data-engineering-portfolio--panda117in.replit.app](https://gowtham-reddy-data-engineering-portfolio--panda117in.replit.app/)
+**Portfolio:** [gowtham-reddy-portfolio.vercel.app](https://gowtham-reddy-portfolio.vercel.app/)
 
 **Primary career objective:** Secure a Data Engineer or Junior Data Engineer position and contribute to engineering teams building dependable, maintainable data solutions.
 
@@ -34,10 +33,10 @@ My current strengths and interests are centered on the foundations of practical 
 
 | Area | Relevant skills |
 |---|---|
-| Programming | Python, SQL, PL/SQL, Java, C |
+| Programming | Python, SQL, Java |
 | Data Processing | Pandas, NumPy, data processing, data transformation |
 | Data Workflows | ETL pipelines, automation scripts, API integration |
-| Databases | MySQL, Oracle Database, MongoDB |
+| Databases | SQL Server, MySQL, Oracle Database, MongoDB |
 | Backend Development | Flask, REST APIs, object-oriented programming |
 | Data Analysis | Scikit-learn, Matplotlib, Plotly, Tableau, Power BI |
 | Development Tools | Git, Linux, Jupyter Notebook |
@@ -81,7 +80,7 @@ Developed a predictive risk assessment system to analyze aviation datasets, iden
 
 **What it demonstrates:** Data preparation and analysis, predictive modeling, evaluation metrics, validation methodology, and communicating analytical results through visualizations.
 
-[Explore the Flight Safety Case Study](https://gowtham-reddy-data-engineering-portfolio--panda117in.replit.app/projects/flight-safety-risk-analysis)
+[Explore the Flight Safety Case Study](https://gowtham-reddy-portfolio.vercel.app/projects/flight-safety-risk-analysis)
 
 ### 2. LLM-Powered Code Reviewer
 
@@ -98,7 +97,7 @@ Designed an application that reviews Python and Java code submissions, identifie
 
 **What it demonstrates:** Python application development, external API integration, workflow automation, and practical AI integration.
 
-[Explore the Code Reviewer Case Study](https://gowtham-reddy-data-engineering-portfolio--panda117in.replit.app/projects/llm-powered-code-reviewer)
+[Explore the Code Reviewer Case Study](https://gowtham-reddy-portfolio.vercel.app/projects/llm-powered-code-reviewer)
 
 ### 3. Career Guidance Chatbot
 
@@ -115,7 +114,7 @@ Developed an AI-driven chatbot that recommends career pathways based on users' s
 
 **What it demonstrates:** Text processing, classification, application logic, backend development, and the integration of machine learning into a usable application.
 
-[Explore the Career Guidance Case Study](https://gowtham-reddy-data-engineering-portfolio--panda117in.replit.app/projects/career-guidance-chatbot)
+[Explore the Career Guidance Case Study](https://gowtham-reddy-portfolio.vercel.app/projects/career-guidance-chatbot)
 
 ## Research Publication
 
@@ -242,7 +241,6 @@ PORTFOLIO-/
 ├── artifacts/
 │   ├── gowtham-portfolio/
 │   │   ├── public/
-│   │   │   ├── Gowtham-Reddy-Syamala-Resume.pdf
 │   │   │   ├── favicon.svg
 │   │   │   └── og-portfolio.svg
 │   │   ├── scripts/
@@ -293,8 +291,7 @@ If you're a recruiter, hiring manager, or engineer interested in my background a
 - **Email:** [gouthamreddy.117.in@gmail.com](mailto:gouthamreddy.117.in@gmail.com)
 - **LinkedIn:** [linkedin.com/in/gowtham-work](https://www.linkedin.com/in/gowtham-work/)
 - **GitHub:** [github.com/s-gowtham-reddy](https://github.com/s-gowtham-reddy)
-- **Portfolio:** [View my live website](https://gowtham-reddy-data-engineering-portfolio--panda117in.replit.app/)
-- **Resume:** [Download PDF](artifacts/gowtham-portfolio/public/Gowtham-Reddy-Syamala-Resume.pdf)
+- **Portfolio:** [View my live website](https://gowtham-reddy-portfolio.vercel.app/)
 
 ---
 
