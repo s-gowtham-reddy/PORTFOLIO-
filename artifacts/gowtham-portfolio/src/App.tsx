@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Code2, Database, Download, GitBranch, Github, Layers3, Linkedin, Mail, Menu, Phone, Workflow, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Code2, Database, GitBranch, Github, Layers3, Linkedin, Mail, Menu, Workflow, X } from 'lucide-react';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
 import { profileLinks } from '@/lib/profile';
 
-const { resume: resumeUrl, email, phone, github, linkedin } = profileLinks;
+const { email, github, linkedin } = profileLinks;
 
 function syncCanonical(path?: string) {
   const existingCanonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -94,12 +94,6 @@ const navItems = [
   ['Skills', 'skills'], ['Research', 'research'], ['Contact', 'contact'],
 ];
 
-function ResumeLink({ className = 'button' }: { className?: string }) {
-  return <a className={className} href={resumeUrl} download="Gowtham-Reddy-Syamala-Resume.pdf" data-testid="link-download-resume">
-    <Download size={15} aria-hidden="true" /><span>Download Resume</span>
-  </a>;
-}
-
 function Header() {
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
@@ -128,7 +122,7 @@ function Header() {
         {navItems.map(([label, id]) => <a key={id} href={hrefFor(id)} onClick={() => setOpen(false)} data-testid={`link-nav-${id}`}>{label}</a>)}
       </nav>
       <div className="nav-actions">
-        <ResumeLink className="nav-resume" />
+        <a className="nav-resume" href={hrefFor("contact")}>Get in touch <ArrowUpRight size={15}/></a>
         <button ref={toggleRef} className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)} data-testid="button-mobile-menu">
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
@@ -228,8 +222,8 @@ function Home() {
               <span className="eyebrow hero-kicker">Data engineering · software development</span>
               <h1 id="hero-title">I build reliable software and turn <span>data</span> into something useful.</h1>
               <p className="hero-intro">I’m Gowtham Reddy Syamala, a Data Science graduate with experience building Python backend components, integrating REST APIs, and developing automated data-processing workflows. I’m focused on reliable data systems and useful engineering outcomes.</p>
-              <div className="hero-meta"><span>CHENNAI, INDIA</span><i className="dot" /><span>PYTHON / SQL / ETL / APIS</span></div>
-              <div className="hero-actions"><a className="button" href="#projects" data-testid="link-explore-work">Explore My Work <ArrowDown size={15} /></a><ResumeLink className="button button-secondary" /></div>
+              <div className="hero-meta"><span>HYDERABAD, INDIA</span><i className="dot" /><span>PYTHON / SQL / ETL / APIS</span></div>
+              <div className="hero-actions"><a className="button" href="#projects" data-testid="link-explore-work">Explore My Work <ArrowDown size={15} /></a><a className="button button-secondary" href="#contact">Get in touch <ArrowUpRight size={15}/></a></div>
             </div>
             <DataFlow />
           </div>
@@ -263,7 +257,7 @@ function Home() {
       <section className="section experience" id="experience">
         <div className="wrap"><div className="section-head"><div><span className="eyebrow">Professional experience</span><h2>Software engineering, close to the data.</h2></div><p>Internship experience in backend components, APIs, and automated processing—grounded in collaborative software development.</p></div>
           <article className="experience-panel">
-            <div className="experience-side"><span className="eyebrow">Industry experience / 01</span><h3>CredInsight</h3><span className="job">Software Engineer Intern</span><span className="place">CHENNAI, INDIA<br />DEC 2025 — JUN 2026</span></div>
+            <div className="experience-side"><span className="eyebrow">Industry experience / 01</span><h3>CredInsight Technology Private Ltd.</h3><span className="job">Software Engineer Intern</span><span className="place">CHENNAI, INDIA<br />DEC 2025 — JUN 2026</span></div>
             <div className="experience-body"><span className="experience-date">DECEMBER 2025 — JUNE 2026</span><p>Contributed to a live stock insights platform by developing and maintaining Python backend components, translating product requirements into production-oriented implementations, and connecting frontend and backend services through REST APIs.</p>
               <ul className="responsibility-list">
                 <li>Built and maintained Python backend components.</li><li>Built and consumed REST APIs across frontend and backend services.</li><li>Wrote data-processing and automation scripts.</li><li>Contributed to feature work, code reviews, debugging, and software quality.</li><li>Used Git within standard development workflows.</li></ul>
@@ -292,14 +286,14 @@ function Home() {
         </div>
       </section>
       <section className="section skills" id="skills">
-        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Technical skills</span><h2>Tools I can put to work.</h2></div><p>Organized around the work I’m targeting. Skills listed reflect my resume; no proficiency scores or unsupported tools.</p></div>
+        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Technical skills</span><h2>Tools I can put to work.</h2></div><p>Organized around the work I’m targeting. Tools and technologies from my documented experience and projects.</p></div>
           <div className="skill-grid">
-            <SkillGroup number="01" title="Programming" content="Python · SQL · PL/SQL · Java · C" icon={<Code2 size={16} />} />
-            <SkillGroup number="02" title="Data processing & ML" content="ETL pipelines · Pandas · NumPy · Scikit-learn · NLP · LLM integration" icon={<Workflow size={16} />} />
-            <SkillGroup number="03" title="Databases" content="MySQL · Oracle Database · MongoDB" icon={<Database size={16} />} />
-            <SkillGroup number="04" title="Backend & APIs" content="Flask · REST APIs · Object-oriented programming · Data structures and algorithms" icon={<Layers3 size={16} />} />
-            <SkillGroup number="05" title="Visualization & analytics" content="Tableau · Power BI · Matplotlib · Plotly · Advanced Excel" icon={<BookOpen size={16} />} />
-            <SkillGroup number="06" title="Development tools" content="Git · Jupyter Notebook · Linux" icon={<GitBranch size={16} />} />
+            <SkillGroup number="01" title="Programming" content="Python · SQL · Java" icon={<Code2 size={16} />} />
+            <SkillGroup number="02" title="Data processing & ML" content="Databricks · ETL pipelines · Scikit-learn · NLP · LLM integration" icon={<Workflow size={16} />} />
+            <SkillGroup number="03" title="Databases" content="SQL Server · MySQL · Oracle Database · MongoDB" icon={<Database size={16} />} />
+            <SkillGroup number="04" title="Backend & APIs" content="Flask · REST APIs · OpenAI API" icon={<Layers3 size={16} />} />
+            <SkillGroup number="05" title="Visualization & analytics" content="Tableau · Plotly" icon={<BookOpen size={16} />} />
+            <SkillGroup number="06" title="Development tools" content="AWS · Git · Jupyter Notebook · Linux" icon={<GitBranch size={16} />} />
           </div>
         </div>
       </section>
@@ -338,10 +332,8 @@ function Contact() {
       <div><span className="eyebrow">Contact / next conversation</span><h2>Have a data problem worth solving?</h2><p>I’m interested in Data Engineer and Junior Data Engineer opportunities, and in teams building useful data workflows and software. If my experience could fit what you’re working on, let’s talk.</p></div>
       <div className="contact-actions">
         <a className="contact-link" href={`mailto:${email}`} data-testid="link-email"><span><Mail size={17}/>{email}</span><ArrowUpRight size={16}/></a>
-        <a className="contact-link" href={`tel:${phone.replaceAll(' ', '')}`} data-testid="link-phone"><span><Phone size={17}/>{phone}</span><ArrowUpRight size={16}/></a>
         <a className="contact-link" href={github} target="_blank" rel="noopener noreferrer" data-testid="link-github"><span><Github size={17}/>GitHub</span><ArrowUpRight size={16}/></a>
         <a className="contact-link" href={linkedin} target="_blank" rel="noopener noreferrer" data-testid="link-linkedin"><span><Linkedin size={17}/>LinkedIn</span><ArrowUpRight size={16}/></a>
-        <a className="contact-link" href={resumeUrl} download="Gowtham-Reddy-Syamala-Resume.pdf" data-testid="link-footer-resume"><span><Download size={17}/>Download resume (PDF)</span><ArrowUpRight size={16}/></a>
       </div>
     </div><div className="contact-footer"><span>© {new Date().getFullYear()} GOWTHAM REDDY SYAMALA</span><span>FROM RAW DATA TO RELIABLE SYSTEMS</span><a className="footer-top" href="#top" onClick={(event)=>{event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}} data-testid="link-back-to-top">Back to top ↑</a></div></div>
   </footer>;
