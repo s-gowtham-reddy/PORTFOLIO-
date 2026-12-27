@@ -90,8 +90,7 @@ const projects: Project[] = [
 ];
 
 const navItems = [
-  ['About', 'about'], ['Experience', 'experience'], ['Projects', 'projects'],
-  ['Skills', 'skills'], ['Research', 'research'], ['Contact', 'contact'],
+  ['Work', 'projects'], ['Experience', 'experience'], ['Toolkit', 'skills'], ['Research', 'research'], ['Contact', 'contact'],
 ];
 
 function Header() {
@@ -116,18 +115,18 @@ function Header() {
   return <header className="topbar">
     <div className="wrap nav">
       <Link href="/" className="wordmark" aria-label="Gowtham Reddy Syamala — home" data-testid="link-home">
-        <span className="mark">GRS</span><span>Gowtham Reddy Syamala</span>
+        <span className="mark">G<span>✳</span></span><span>Gowtham<span className="wordmark-sub"> / Panda</span></span>
       </Link>
       <nav ref={navRef} className={`nav-links${open ? ' open' : ''}`} aria-label="Main navigation" id="primary-navigation">
         {navItems.map(([label, id]) => <a key={id} href={hrefFor(id)} onClick={() => setOpen(false)} data-testid={`link-nav-${id}`}>{label}</a>)}
       </nav>
       <div className="nav-actions">
-        <a className="nav-resume" href={hrefFor("contact")}>Get in touch <ArrowUpRight size={15}/></a>
+        <ThemeToggle/><a className="nav-contact" href={hrefFor("contact")}>Get in touch <ArrowUpRight size={15}/></a>
         <button ref={toggleRef} className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)} data-testid="button-mobile-menu">
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
-    </div>
+    </div><ScrollProgress/>
   </header>;
 }
 
@@ -194,132 +193,67 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   </article>;
 }
 
-function Home() {
-  useEffect(() => {
-    syncCanonical('/');
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
-    const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById(id);
-      if (!target) return;
-      const root = document.documentElement;
-      const previousScrollBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';
-      target.scrollIntoView({ behavior: 'auto', block: 'start' });
-      root.style.scrollBehavior = previousScrollBehavior;
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  return <div className="site-shell">
-    <Header />
-    <main>
-      <section className="hero" aria-labelledby="hero-title">
-        <span className="hero-index">PORTFOLIO / 2026</span>
-        <div className="wrap">
-          <div className="hero-grid">
-            <div className="hero-copy reveal">
-              <span className="eyebrow hero-kicker">Data engineering · software development</span>
-              <h1 id="hero-title">I build reliable software and turn <span>data</span> into something useful.</h1>
-              <p className="hero-intro">I’m Gowtham Reddy Syamala, a Data Science graduate with experience building Python backend components, integrating REST APIs, and developing automated data-processing workflows. I’m focused on reliable data systems and useful engineering outcomes.</p>
-              <div className="hero-meta"><span>HYDERABAD, INDIA</span><i className="dot" /><span>PYTHON / SQL / ETL / APIS</span></div>
-              <div className="hero-actions"><a className="button" href="#projects" data-testid="link-explore-work">Explore My Work <ArrowDown size={15} /></a><a className="button button-secondary" href="#contact">Get in touch <ArrowUpRight size={15}/></a></div>
-            </div>
-            <DataFlow />
-          </div>
-          <div className="hero-bottomline"><span>ENGINEERING INTERESTS, MADE VISIBLE</span><span>SCROLL TO EXPLORE&nbsp; ↓</span></div>
-        </div>
-      </section>
-      <section className="evidence" aria-label="Selected verified highlights">
-        <div className="wrap evidence-row">
-          <div className="evidence-label">Selected evidence<br />from study & project work</div>
-          <div className="evidence-item"><strong>8.0/10</strong><span>B.E. GPA</span></div>
-          <div className="evidence-item lime"><strong>91.2%</strong><span>Aviation model accuracy*</span></div>
-          <div className="evidence-item lime"><strong>0.88</strong><span>Aviation model F1-score*</span></div>
-          <div className="evidence-item"><strong>10-fold</strong><span>Cross-validation*</span></div>
-        </div>
-        <div className="wrap" style={{paddingTop: 12, color:'#a7afb8', font:'9px var(--app-font-mono)'}}>*Flight safety project model evaluation; not pipeline or employment metrics.</div>
-      </section>
-      <section className="section about" id="about">
-        <div className="wrap about-grid">
-          <aside className="about-aside"><span className="about-index">01 — HOW I THINK</span><div className="about-note">From a Data Science foundation toward the systems that move, organize, and make information useful.</div></aside>
-          <div className="about-copy"><span className="eyebrow">About & engineering approach</span><h2>Good engineering makes the useful thing dependable.</h2>
-            <p>My academic foundation is in Data Science. Through software engineering internship work and applied projects, I’ve become especially interested in the systems around data: backend logic, APIs, processing workflows, and the care it takes to make an output understandable and useful.</p>
-            <p>I’m pursuing Data Engineer and Junior Data Engineer roles, bringing transferable experience in Python, SQL, ETL concepts, automation, and application development—while continuing to grow as an engineer.</p>
-            <div className="principles">
-              <article className="principle"><b>01 / PURPOSE</b><h3>Solve a defined problem.</h3><p>Start with the need, then shape software around it.</p></article>
-              <article className="principle"><b>02 / PROCESS</b><h3>Make information systematic.</h3><p>Process deliberately and validate what comes out.</p></article>
-              <article className="principle"><b>03 / CLARITY</b><h3>Make it useful to people.</h3><p>Build applications that can be understood and maintained.</p></article>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section experience" id="experience">
-        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Professional experience</span><h2>Software engineering, close to the data.</h2></div><p>Internship experience in backend components, APIs, and automated processing—grounded in collaborative software development.</p></div>
-          <article className="experience-panel">
-            <div className="experience-side"><span className="eyebrow">Industry experience / 01</span><h3>CredInsight Technology Private Ltd.</h3><span className="job">Software Engineer Intern</span><span className="place">CHENNAI, INDIA<br />DEC 2025 — JUN 2026</span></div>
-            <div className="experience-body"><span className="experience-date">DECEMBER 2025 — JUNE 2026</span><p>Contributed to a live stock insights platform by developing and maintaining Python backend components, translating product requirements into production-oriented implementations, and connecting frontend and backend services through REST APIs.</p>
-              <ul className="responsibility-list">
-                <li>Built and maintained Python backend components.</li><li>Built and consumed REST APIs across frontend and backend services.</li><li>Wrote data-processing and automation scripts.</li><li>Contributed to feature work, code reviews, debugging, and software quality.</li><li>Used Git within standard development workflows.</li></ul>
-              <div className="tag-row">{['Python backend','REST APIs','Data processing','Automation','Git','Debugging'].map(t=><span className="tag" key={t}>{t}</span>)}</div>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section className="section focus">
-        <div className="wrap focus-layout">
-          <div className="focus-copy"><span className="eyebrow">Data engineering focus</span><h2>From raw inputs to reliable outcomes.</h2><p>My current strengths connect application engineering with data workflows: processing with Python, working with SQL and databases, integrating APIs, and automating repeatable tasks. The diagram is a conceptual flow—not a claim of a production pipeline I’ve deployed.</p><a className="project-link" href="#skills">Explore technical skills <ArrowRight size={15} /></a></div>
-          <div>
-            <DataFlow compact />
-            <div className="focus-list">
-              <div className="focus-item"><span className="num">01</span><div><strong>Python processing</strong><small>Scripts, data handling, backend logic</small></div></div>
-              <div className="focus-item"><span className="num">02</span><div><strong>SQL & databases</strong><small>Relational and document database fundamentals</small></div></div>
-              <div className="focus-item"><span className="num">03</span><div><strong>ETL & integrations</strong><small>Move, transform, connect information</small></div></div>
-              <div className="focus-item"><span className="num">04</span><div><strong>Validate & maintain</strong><small>Debugging, Git, useful outputs</small></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section projects" id="projects">
-        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Selected projects / 2024—2026</span><h2>Work worth opening up.</h2></div><p>Three applied projects, each with a different problem and technical path. Open a case study for the implementation detail.</p></div>
-          <div className="project-list">{projects.map((project, index)=><ProjectCard key={project.slug} project={project} index={index} />)}</div>
-        </div>
-      </section>
-      <section className="section skills" id="skills">
-        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Technical skills</span><h2>Tools I can put to work.</h2></div><p>Organized around the work I’m targeting. Tools and technologies from my documented experience and projects.</p></div>
-          <div className="skill-grid">
-            <SkillGroup number="01" title="Programming" content="Python · SQL · Java" icon={<Code2 size={16} />} />
-            <SkillGroup number="02" title="Data processing & ML" content="Databricks · ETL pipelines · Scikit-learn · NLP · LLM integration" icon={<Workflow size={16} />} />
-            <SkillGroup number="03" title="Databases" content="SQL Server · MySQL · Oracle Database · MongoDB" icon={<Database size={16} />} />
-            <SkillGroup number="04" title="Backend & APIs" content="Flask · REST APIs · OpenAI API" icon={<Layers3 size={16} />} />
-            <SkillGroup number="05" title="Visualization & analytics" content="Tableau · Plotly" icon={<BookOpen size={16} />} />
-            <SkillGroup number="06" title="Development tools" content="AWS · Git · Jupyter Notebook · Linux" icon={<GitBranch size={16} />} />
-          </div>
-        </div>
-      </section>
-      <section className="section research" id="research">
-        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Research & publication</span><h2>Research with a practical question.</h2></div><p>A distinct strand of my work: predictive risk assessment and proactive incident prevention.</p></div>
-          <article className="research-paper">
-            <div className="paper-mark" aria-hidden="true">P.01</div>
-            <div className="paper-content"><span className="paper-date">Presented / March 2026</span><h3>“An Integrated Flight Safety and Risk Analysis System Using Machine Learning”</h3><p>Research into predictive risk assessment using aviation datasets, comparing machine-learning models and presenting analytical findings through interactive visualizations. The work was presented at ICECBE 2026.</p></div>
-            <div className="conference">ICECBE 2026<br />International Conference on Research and Innovation in Smart and Sustainable Solutions in Electrical, Communication and Biomedical Engineering<br /><br />K.S.R. College of Engineering · INTI International University, Malaysia</div>
-          </article>
-        </div>
-      </section>
-      <section className="section education">
-        <div className="wrap"><div className="section-head"><div><span className="eyebrow">Education & certifications</span><h2>Foundations for the next stage.</h2></div></div>
-          <div className="education-grid">
-            <div className="education-list">
-              <article className="edu-item"><span className="edu-date">SEP 2022<br />MAY 2026</span><div><h3>Sathyabama Institute of Science and Technology</h3><p>B.E. in Computer Science and Engineering (Data Science) · Chennai, India</p><span className="edu-grade">GPA 8.0 / 10</span></div></article>
-              <article className="edu-item"><span className="edu-date">JUN 2020<br />MAY 2022</span><div><h3>Sri Chaitanya Junior College</h3><p>Board of Intermediate Education · Khammam, India</p><span className="edu-grade">93%</span></div></article>
-            </div>
-            <div className="certs"><h3>Certifications</h3><div className="cert-item"><span className="cert-icon"><Check size={15}/></span><div><strong>Machine Learning Course</strong><small>COGNIBOT</small></div></div><div className="cert-item"><span className="cert-icon"><Check size={15}/></span><div><strong>Oracle Certified Foundation Associate</strong><small>ORACLE</small></div></div></div>
-          </div>
-        </div>
-      </section>
-      <Contact />
-    </main>
+const stages = [
+  { name: 'INGEST', label: 'Collect the signals', detail: 'Read records from APIs, SQL databases and files. Keep original values intact.', icon: '↘' },
+  { name: 'TRANSFORM', label: 'Make the data consistent', detail: 'Normalize values, validate required fields and remove duplicates.', icon: '◎' },
+  { name: 'SERVE', label: 'Deliver something useful', detail: 'Aggregate clean records into outputs that a person or application can trust.', icon: '↗' },
+] as const;
+const rawRows = [{id:'S01',value:' 120 ',city:'HYD'},{id:'S02',value:'85',city:'CHE'},{id:'S01',value:' 120 ',city:'HYD'},{id:'S03',value:'',city:'HYD'},{id:'S04',value:'210',city:'BLR'}];
+const validRows = rawRows.filter((r,i,a)=>r.value.trim() && a.findIndex(x=>x.id===r.id)===i).map(r=>({...r,value:String(Number(r.value.trim()))}));
+function SignalLab() {
+  const [stage,setStage]=useState(0);
+  const rows=stage===0?rawRows:validRows;
+  return <div className="signal-lab" aria-label="Interactive sample data pipeline">
+    <div className="lab-top"><span><span className="lab-led"/> SIGNAL LAB <small> / EXAMPLE 001</small></span><span>DEMO DATA</span></div>
+    <div className="lab-figure" aria-hidden="true">
+      <svg viewBox="0 0 420 225" role="presentation"><defs><pattern id="labgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" strokeOpacity=".11"/></pattern></defs><rect width="420" height="225" fill="url(#labgrid)"/>
+      {[0,1,2,3,4].map((n)=><path key={n} className={`lab-stream ${stage===1&&n>2?'dim-stream':''}`} d={`M 20 ${35+n*37} C 120 ${35+n*37}, 130 ${98+n*7}, 205 112 S 302 ${55+n*27}, 400 ${55+n*27}`} fill="none" stroke="currentColor" strokeWidth="1.4" strokeOpacity=".52"/>)}
+      {[0,1,2,3,4].map((n)=><g key={n}><circle cx="20" cy={35+n*37} r="4" fill="currentColor"/><circle cx="400" cy={55+n*27} r={stage===2?5:3} fill={stage===2?'#f7ba58':'currentColor'}/></g>)}
+      <g className="lab-core"><circle cx="210" cy="112" r="57" fill="#132a46" stroke="#a9c8d8" strokeDasharray="2 7"/><circle cx="210" cy="112" r="36" fill="#89edd5" stroke="#132a46" strokeWidth="1"/><text x="210" y="120" textAnchor="middle" fontSize="29" fontWeight="700" fill="#132a46">{stages[stage].icon}</text></g>
+      <text x="24" y="215" fontSize="9" fill="currentColor">INPUT</text><text x="360" y="215" fontSize="9" fill="currentColor">OUTPUT</text></svg>
+    </div>
+    <div className="lab-stages" role="group" aria-label="Explore pipeline stages">{stages.map((s,i)=><button key={s.name} type="button" aria-pressed={stage===i} onClick={()=>setStage(i)}><span>0{i+1}</span>{s.name}</button>)}</div>
+    <div className="lab-content"><h3>{stages[stage].label}</h3><p>{stages[stage].detail}</p><div className="lab-data" aria-live="polite">{stage<2?<><span className="data-label">RECORDS / {rows.length}</span><table><thead><tr><th>ID</th><th>VALUE</th><th>CITY</th></tr></thead><tbody>{rows.map((r,i)=><tr key={`${r.id}-${i}`} className={stage===0&&(i===2||i===3)?'invalid-row':''}><td>{r.id}</td><td>{r.value.trim()||'NULL'}</td><td>{r.city}</td></tr>)}</tbody></table></>:<><span className="data-label">AGGREGATE / VALID RECORDS</span><div className="lab-total"><strong>{validRows.reduce((n,r)=>n+Number(r.value),0)}</strong><span>total value<br/>{validRows.length} unique records</span></div></>}</div></div>
   </div>;
+}
+
+type SideProject = { title:string; subtitle:string; category:string; style:string; href:string; tags:string[]; detail:string };
+const sideProjects: SideProject[] = [
+ {title:'UnBraid',subtitle:'Audio, untangled.',category:'Products',style:'sound',href:'https://github.com/s-gowtham-reddy/UnBraid',tags:['FastAPI','React','Demucs'],detail:'Separate a track into stems, then isolate, mix, loop and export individual channels.'},
+ {title:'Meet the Cat',subtitle:'An internet-sized conversation.',category:'Products',style:'cat',href:'https://github.com/s-gowtham-reddy/meet-the-cat',tags:['React','Node.js','Socket.IO'],detail:'An anonymous one-to-one chat experience with real-time matching and cat-themed interactions.'},
+ {title:'IoT Telemetry',subtitle:'Sensors → systems.',category:'Data systems',style:'telemetry',href:'https://github.com/s-gowtham-reddy/gowthamreddy-homeassistant-mqtt',tags:['Python','MQTT','Mosquitto'],detail:'Stream temperature, humidity and CPU readings into Home Assistant using MQTT.'},
+];
+const filters=['All work','AI & ML','Data systems','Products'] as const;
+function SideArtwork({style}:{style:string}) {return <div className={`side-art ${style}`} aria-hidden="true">{style==='sound'?<div className="wave-stack">{Array.from({length:4},(_,j)=><div className="wave-row" key={j}>{Array.from({length:48},(_,i)=><i key={i} style={{height:`${10+Math.abs(Math.sin(i*.41+j*1.5)+Math.sin(i*.9+j))*20}px`}}/>)}</div>)}</div>:style==='cat'?<div className="cat-scene"><div className="cat-head"><i/><i/><span>·ᴗ·</span></div><div className="cat-message">meow<span>•••</span></div></div>:<div className="telemetry-scene"><span>MQTT →</span><div>{[35,68,48,94,52,80,70,33,73,88,55,34].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div><span>LIVE SIGNALS / ILLUSTRATION</span></div>}</div>}
+function WorkGallery() {
+  const [filter,setFilter]=useState<typeof filters[number]>('All work');
+  const shown=filter==='All work'||filter==='AI & ML'?projects:filter==='Data systems'?[projects[0]]:[];
+  const side=sideProjects.filter(p=>filter==='All work'||p.category===filter);
+  return <section className="section work-section" id="projects"><div className="wrap"><div className="section-top"><span>01 / SELECTED WORK</span><span>2024 — 2026</span></div><div className="work-heading"><h2>Made to be<br/><em>used.</em></h2><p>Projects across data science, backend engineering and experiments on the web. Open a case study to see how the pieces fit.</p></div><div className="filter-line"><div className="gallery-filters" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} aria-pressed={f===filter} onClick={()=>setFilter(f)}>{f}</button>)}</div><span aria-live="polite">{shown.length+side.length} PROJECTS</span></div><div className="project-gallery">{shown.map((p)=><ProjectCard key={p.slug} project={p} index={projects.indexOf(p)}/>)}{side.map(p=><article key={p.title} className="project-card side-project"><SideArtwork style={p.style}/><div className="project-info"><div className="project-topline"><span>{p.category}</span><span>PERSONAL BUILD</span></div><h3>{p.title}</h3><p>{p.detail}</p><div className="project-outcome">{p.subtitle}</div><div className="project-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><a className="project-link" href={p.href} target="_blank" rel="noreferrer">Explore source <ArrowUpRight size={17}/></a></div></article>)}</div></div></section>;
+}
+function SignalField(){
+ const canvas=useRef<HTMLCanvasElement>(null);const [running,setRunning]=useState(true);const [mode,setMode]=useState<'orbit'|'scatter'>('orbit');const pointer=useRef({x:0,y:0});
+ useEffect(()=>{const el=canvas.current;if(!el)return;const ctx=el.getContext('2d');if(!ctx)return;const prefers=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let frame=0,t=0,w=0,h=0;const resize=()=>{const r=el.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);w=r.width;h=r.height;el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};resize();const ro=new ResizeObserver(resize);ro.observe(el);
+ const n=950;const pts=Array.from({length:n},(_,i)=>{const y=1-2*(i+.5)/n;const r=Math.sqrt(1-y*y);const a=i*2.399963229728653;return [Math.cos(a)*r,y,Math.sin(a)*r]});
+ const draw=()=>{ctx.clearRect(0,0,w,h);const cx=w*.66,cy=h*.48,r=Math.min(w*.3,h*.42);ctx.lineWidth=.65;ctx.strokeStyle='rgba(152,191,210,.12)';for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(cx,cy,r*(1.17+j*.16),r*(.25+j*.07),-.24+j*.22,0,Math.PI*2);ctx.stroke()}const a=t*.33+pointer.current.x*.5,b=pointer.current.y*.16-.19;const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);for(let i=0;i<pts.length;i++){const [x,y,z]=pts[i];const xr=x*ca+z*sa,zr=-x*sa+z*ca,yr=y*cb-zr*sb,zz=y*sb+zr*cb;const k=mode==='scatter'?1+Math.sin(i*3.1+t)*.35:1;const f=2.6/(2.6-zz*.7),px=cx+xr*r*f*k,py=cy+yr*r*f*k;const glow=(zz+1)/2;ctx.fillStyle=i%37===0?'rgba(252,191,107,.95)':`rgba(146,224,210,${.21+glow*.69})`;ctx.beginPath();ctx.arc(px,py,.5+glow*1.15,0,Math.PI*2);ctx.fill()}if(running&&!prefers){t+=.012;frame=requestAnimationFrame(draw)}};draw();return()=>{cancelAnimationFrame(frame);ro.disconnect()};},[running,mode]);
+ return <div className="signal-field"><canvas ref={canvas} aria-hidden="true" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();pointer.current={x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5}}}/><div className="field-legend"><span>FIG. 01 / A FIELD OF SIGNALS</span><span>GENERATIVE GRAPHIC</span></div><div className="field-controls" role="group" aria-label="Signal field controls"><button aria-pressed={mode==='orbit'} onClick={()=>setMode('orbit')}>Orbit</button><button aria-pressed={mode==='scatter'} onClick={()=>setMode('scatter')}>Scatter</button><button aria-pressed={!running} onClick={()=>setRunning(!running)}>{running?'Pause':'Play'}</button></div></div>;
+}
+function ThemeToggle(){const [dark,setDark]=useState(()=>{try{return localStorage.getItem('panda-theme')==='dark'}catch{return false}});useEffect(()=>{document.documentElement.dataset.portfolioTheme=dark?'dark':'light';try{localStorage.setItem('panda-theme',dark?'dark':'light')}catch{}},[dark]);return <button type="button" className="theme-switch" aria-label={dark?'Switch to light theme':'Switch to dark theme'} aria-pressed={dark} onClick={()=>setDark(v=>!v)}>{dark?'☀':'☾'}</button>}
+function GuidedTour(){const tour=[{id:'projects',title:'Work',copy:'See the projects I’ve built.'},{id:'experience',title:'Experience',copy:'Read about my CredInsight internship.'},{id:'skills',title:'Toolkit',copy:'Explore my engineering stack.'},{id:'research',title:'Research',copy:'Read about my flight-safety work.'},{id:'contact',title:'Contact',copy:'Start a conversation.'}];const [open,setOpen]=useState(false),[step,setStep]=useState(0);return <div className="tour-wrap">{!open?<button className="tour-start" onClick={()=>{setOpen(true);setStep(0);document.getElementById(tour[0].id)?.scrollIntoView()}}>Take the tour <span>↗</span></button>:<div className="tour-panel" role="region" aria-label="Guided portfolio tour"><button className="tour-close" aria-label="Close tour" onClick={()=>setOpen(false)}>×</button><small>{step+1}/{tour.length} · {tour[step].title}</small><p>{tour[step].copy}</p><button className="tour-next" onClick={()=>{if(step===tour.length-1){setOpen(false);return}const n=step+1;setStep(n);document.getElementById(tour[n].id)?.scrollIntoView()}}>{step===tour.length-1?'Finish tour':'Next stop →'}</button></div>}</div>}
+function ScrollProgress(){const [progress,setProgress]=useState(0);useEffect(()=>{const update=()=>{const h=document.documentElement.scrollHeight-window.innerHeight;setProgress(h>0?window.scrollY/h:0)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[]);return <div className="reading-progress" aria-hidden="true"><i style={{transform:`scaleX(${progress})`}}/></div>}
+
+function Home() {
+ useEffect(()=>{document.title='Gowtham Reddy Syamala — Data Engineer';syncCanonical('/');if(window.location.hash){const id=window.location.hash.slice(1);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());}},[]);
+ return <div className="site-shell atelier"><a className="skip-link" href="#main-content">Skip to content</a><Header/><main id="main-content">
+   <section className="hero atlas-hero" id="about"><div className="wrap"><div className="hero-overline"><span>ENGINEER / HYDERABAD, INDIA</span><span className="status"><i/> AVAILABLE FOR WORK</span></div><div className="cinematic-hero"><SignalField/><div className="cinematic-copy"><span className="identity-name">HEY, I’M PANDA</span><h1 id="hero-title">Gowtham<br/><em>Reddy.</em><span className="hero-period">✳</span></h1><span className="hero-handnote">Always curious, always building.</span><div className="hero-role">DATA ENGINEER / SOFTWARE BUILDER</div><p className="hero-intro">I build the systems that turn messy inputs into useful outcomes. Python, SQL, backend APIs and data workflows are where I feel at home.</p><div className="hero-actions"><a className="button" href="#projects">Explore my work <ArrowDown size={18}/></a><a className="button button-secondary" href="#contact">Let's connect <ArrowUpRight size={18}/></a></div></div></div><div className="hero-foot"><span>BUILD / LEARN / ITERATE</span><div className="micro-links"><a href={github} target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a><a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a><GuidedTour/></div></div></div></section>
+   <section className="section lab-section"><div className="wrap"><div className="section-top"><span>00 / INTERACTIVE DEMONSTRATION</span><span>FIVE SAMPLE RECORDS</span></div><div className="atlas-grid"><div className="atlas-copy"><h2>From noise<br/><em>to signal.</em></h2><p className="hero-intro">Here's a tiny, working example of a data pipeline. Explore ingestion, transformation and aggregation. The records are synthetic; the logic is real.</p><a className="project-link" href="#skills">Explore my toolkit <ArrowRight size={18}/></a></div><SignalLab/></div></div></section>
+   <WorkGallery />
+   <section className="section experience-section" id="experience"><div className="wrap"><div className="section-top"><span>02 / EXPERIENCE</span><span>DEC 2025 — JUN 2026</span></div><div className="work-heading"><h2>Where I’ve<br/><em>worked.</em></h2><p>From translating product requirements to shipping backend code, I learned what it takes to develop with a real engineering team.</p></div><article className="experience-panel"><div className="experience-side"><span className="eyebrow">01 / INTERNSHIP</span><h3>CredInsight</h3><p>Technology Private Ltd.</p><span className="job">Software Engineer</span><span className="place">CHENNAI, INDIA<br/>DEC 2025 — JUN 2026</span></div><div className="experience-body"><h3>Backend engineering for a live stock insights platform.</h3><ul className="responsibility-list"><li>Developed and maintained Python backend components.</li><li>Built and consumed REST APIs connecting frontend and backend services.</li><li>Wrote data-processing scripts and collaborated on features, debugging and code reviews.</li><li>Used Git throughout the development workflow.</li></ul><div className="tag-row">{['Python','REST APIs','Data processing','Git'].map(t=><span key={t} className="tag">{t}</span>)}</div></div></article></div></section>
+   <section className="section skill-section" id="skills"><div className="wrap"><div className="section-top"><span>03 / TOOLKIT</span><span>THE ENGINEERING STACK</span></div><div className="work-heading"><h2>Tools of<br/><em>the trade.</em></h2><p>The languages, databases and platforms I use or study, grouped by how they fit together.</p></div><div className="skill-grid"><SkillGroup number="01" title="Programming" content="Python · SQL · Java" icon={<Code2 size={25}/>}/><SkillGroup number="02" title="Data engineering" content="Databricks · ETL pipelines" icon={<Workflow size={25}/>}/><SkillGroup number="03" title="Databases" content="SQL Server · MySQL · Oracle · MongoDB" icon={<Database size={25}/>}/><SkillGroup number="04" title="Backend & APIs" content="Flask · REST APIs · OpenAI API" icon={<Layers3 size={25}/>}/><SkillGroup number="05" title="AI & ML" content="NLP · Scikit-learn · Random Forest · Logistic Regression" icon={<BookOpen size={25}/>}/><SkillGroup number="06" title="Development tools" content="AWS · Git · Linux · Jupyter Notebook" icon={<GitBranch size={25}/>}/></div></div></section>
+   <section className="section research-section" id="research"><div className="wrap"><div className="section-top"><span>04 / RESEARCH</span><span>ICECBE / 2026</span></div><article className="paper-feature"><div className="paper-illustration"><div className="paper-orbit"/><span>91.2<strong>%</strong></span><small>ACCURACY / PROJECT EVALUATION</small><div className="metric-pair"><div><b>0.88</b><small>F1-SCORE</small></div><div><b>10-fold</b><small>CROSS-VALIDATION</small></div></div></div><div className="paper-copy"><span className="eyebrow">MARCH 2026 / CONFERENCE RESEARCH</span><h2>What if data could help us understand flight risk?</h2><h3>An Integrated Flight Safety and Risk Analysis System Using Machine Learning</h3><p>Presented at ICECBE 2026, organized by K.S.R. College of Engineering in collaboration with INTI International University, Malaysia. This academic project compared machine-learning models and presented predictive risk findings through dashboards.</p><Link className="project-link" href="/projects/flight-safety-risk-analysis">Read the case study <ArrowRight size={19}/></Link></div></article></div></section>
+   <section className="section foundation-section" id="education"><div className="wrap"><div className="section-top"><span>05 / FOUNDATIONS</span><span>EDUCATION & CERTIFICATIONS</span></div><div className="foundation-grid"><div><h2>Always<br/><em>learning.</em></h2><p>From a computer science degree with a data science specialization to hands-on engineering projects.</p></div><div className="foundation-list"><article><span>2022 — 2026</span><h3>Sathyabama Institute of Science and Technology</h3><p>B.E. Computer Science & Engineering (Data Science), Chennai</p><strong>8.0 / 10 GPA</strong></article><article><span>2020 — 2022</span><h3>Sri Chaitanya Junior College</h3><p>Board of Intermediate Education, Khammam</p><strong>93%</strong></article><article><span>CREDENTIALS</span><h3>Oracle Certified Foundation Associate</h3><p>Machine Learning Course · Cognibot</p></article></div></div></div></section>
+   <Contact/>
+ </main></div>;
 }
 
 function SkillGroup({number,title,content,icon}:{number:string;title:string;content:string;icon:ReactNode}) {
@@ -335,7 +269,7 @@ function Contact() {
         <a className="contact-link" href={github} target="_blank" rel="noopener noreferrer" data-testid="link-github"><span><Github size={17}/>GitHub</span><ArrowUpRight size={16}/></a>
         <a className="contact-link" href={linkedin} target="_blank" rel="noopener noreferrer" data-testid="link-linkedin"><span><Linkedin size={17}/>LinkedIn</span><ArrowUpRight size={16}/></a>
       </div>
-    </div><div className="contact-footer"><span>© {new Date().getFullYear()} GOWTHAM REDDY SYAMALA</span><span>FROM RAW DATA TO RELIABLE SYSTEMS</span><a className="footer-top" href="#top" onClick={(event)=>{event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}} data-testid="link-back-to-top">Back to top ↑</a></div></div>
+    </div><div className="contact-footer"><span>© {new Date().getFullYear()} GOWTHAM REDDY SYAMALA</span><span>FROM RAW DATA TO RELIABLE SYSTEMS</span><a className="footer-top" href="#main-content" onClick={(event)=>{event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}} data-testid="link-back-to-top">Back to top ↑</a></div></div>
   </footer>;
 }
 
@@ -359,7 +293,7 @@ function ProjectPage() {
   if (!project) return <NotFound />;
   const currentIndex = projects.findIndex(p=>p.slug===project.slug);
   const next = projects[(currentIndex + 1) % projects.length];
-  return <div className="site-shell"><Header /><main>
+  return <div className="site-shell atelier"><Header /><main>
     <section className="case-hero"><div className="wrap">
       <Link className="back-link" href="/#projects"><ArrowLeft size={14}/> All projects</Link>
       <div className="case-hero-grid"><div><span className="eyebrow">Case study / {project.year}</span><h1>{project.title}</h1><p className="case-deck">{project.deck}</p><div className="case-meta">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div><ProjectVisual type={project.visual}/></div>
@@ -382,7 +316,7 @@ function ProjectPage() {
 }
 
 function NotFound() {
-  return <div className="site-shell"><Header/><main className="not-found"><div className="not-found-inner"><span className="eyebrow">404 / Not found</span><h1>This page isn’t in the dataset.</h1><p>The address may have changed, or the page may not exist. Head back to the portfolio to continue exploring.</p><Link href="/" className="button" data-testid="link-not-found-home">Return to home <ArrowRight size={15}/></Link></div></main><Contact/></div>;
+  return <div className="site-shell atelier"><Header/><main className="not-found"><div className="not-found-inner"><span className="eyebrow">404 / Not found</span><h1>This page isn’t in the dataset.</h1><p>The address may have changed, or the page may not exist. Head back to the portfolio to continue exploring.</p><Link href="/" className="button" data-testid="link-not-found-home">Return to home <ArrowRight size={15}/></Link></div></main><Contact/></div>;
 }
 
 function App() {
